@@ -22,6 +22,8 @@ MAX_TOKENS = {
     'gpt-4o-2024-11-20': 128000,  # 128K, but may be limited by config.max_model_tokens
     'gpt-4.5-preview': 128000,  # 128K, but may be limited by config.max_model_tokens
     'gpt-4.5-preview-2025-02-27': 128000,  # 128K, but may be limited by config.max_model_tokens
+    'minimax-2.5': 128000,  # 128K, but may be limited by config.max_model_tokens
+    'openai/minimax-2.5': 128000,  # 128K, but may be limited by config.max_model_tokens
     'gpt-4.1': 1047576,
     'gpt-4.1-2025-04-14': 1047576,
     'gpt-4.1-mini': 1047576,

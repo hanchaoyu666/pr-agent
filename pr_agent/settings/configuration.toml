@@ -1,21 +1,27 @@
 # Important: This file contains all available configuration options.
 # Do not copy this entire file to your repository configuration.
 # Your repository configuration should only include options you wish to override from the defaults.
+# Enterprise note: put secrets in settings/.secrets.toml or environment variables, never in this file.
+[ai]
+provider = "openai"
 
+[openai]
+api_base = "http://10.237.0.11:8080/v1"
+key = "none"
 [config]
-# models
-model="gpt-5.2-2025-12-11"
-fallback_models=["o4-mini"]
+model="openai/minimax-2.5"
+fallback_models=[]
+
 #model_reasoning="o4-mini" # dedicated reasoning model for self-reflection
 #model_weak="gpt-4o" # optional, a weaker model to use for some easier tasks
 # CLI
 git_provider="github"
 publish_output=true
-publish_output_progress=true
+publish_output_progress=false
 verbosity_level=0 # 0,1,2
 use_extra_bad_extensions=false
 # Log
-log_level="DEBUG"
+log_level="INFO"
 # Configurations
 use_wiki_settings_file=true
 use_repo_settings_file=true
@@ -23,13 +29,13 @@ use_global_settings_file=true
 disable_auto_feedback = false
 ai_timeout=120 # 2minutes
 skip_keys = []
-custom_reasoning_model = false # when true, disables system messages and temperature controls for models that don't support chat-style inputs
+custom_reasoning_model = true # when true, disables system messages and temperature controls for models that don't support chat-style inputs
 response_language="en-US" # Language locales code for PR responses in ISO 3166 and ISO 639 format (e.g., "en-US", "it-IT", "zh-CN", ...)
 # token limits
 max_description_tokens = 500
 max_commits_tokens = 500
 max_model_tokens = 32000 # Limits the maximum number of tokens that can be used by any model, regardless of the model's default capabilities.
-custom_model_max_tokens=-1 # for models not in the default list
+custom_model_max_tokens=128000 # for models not in the default list
 model_token_count_estimate_factor=0.3 # factor to increase the token count estimate, in order to reduce likelihood of model failure due to too many tokens - applicable only when requesting an accurate estimate.
 # patch extension logic
 patch_extension_skip_types =[".md",".txt"]
@@ -213,7 +219,6 @@ publish_inline_comments_fallback_with_verification = true
 try_fix_invalid_inline_comments = true
 app_name = "pr-agent"
 ignore_bot_pr = true
-
 [github_action_config]
 # auto_review = true    # set as env var in .github/workflows/pr-agent.yaml
 # auto_describe = true  # set as env var in .github/workflows/pr-agent.yaml
